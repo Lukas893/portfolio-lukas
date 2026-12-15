@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import { ExternalLink, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { ProjectData } from "@/data/projects";
 import {
   ProjectSwitcher,
@@ -21,12 +21,16 @@ interface ProjectShowcaseProps {
 export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
   const shouldReduceMotion = useReducedMotion();
   const [mode, setMode] = useState<ProjectViewMode>("business");
+  const [isExpanded, setIsExpanded] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const isReversed = index % 2 === 1;
 
   const handleOpenEngineering = () => {
     setMode("engineering");
-    panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setIsExpanded(true);
+    setTimeout(() => {
+      panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
   };
 
   return (
@@ -34,20 +38,20 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
       initial={
         shouldReduceMotion
           ? false
-          : { opacity: 0, y: 28, filter: "blur(5px)" }
+          : { opacity: 0, y: 24, filter: "blur(5px)" }
       }
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="relative py-12 sm:py-16"
+      transition={{ duration: 0.55, ease: "easeOut" }}
+      className="relative py-8 sm:py-12"
     >
       {/* Linha luminosa separando projetos */}
-      {index > 0 && <div className="hud-divider mb-14 sm:mb-20" />}
+      {index > 0 && <div className="hud-divider mb-10 sm:mb-14" />}
 
-      {/* Topo Aberto e Cinematográfico (sem caixa externa pesada) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      {/* Topo Aberto e Cinematográfico */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div
-          className={`lg:col-span-6 space-y-5 ${
+          className={`lg:col-span-6 space-y-4 ${
             isReversed ? "lg:order-2" : "lg:order-1"
           }`}
         >
@@ -160,51 +164,86 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
         </div>
       </div>
 
-      {/* Painel de Análise (Visão de Negócio / Modo Engenharia) */}
+      {/* Barra Compacta de Inspeção (Recolhida por padrão) */}
       <div
         ref={panelRef}
-        className="mt-12 pt-8 border-t border-white/10 scroll-mt-24"
+        className="mt-8 pt-5 border-t border-white/10 scroll-mt-24"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
-          <div className="space-y-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00F0FF]">
-              — PERSPECTIVA DE INSPEÇÃO
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => setIsExpanded((prev) => !prev)}
+            aria-expanded={isExpanded}
+            className="group flex items-center gap-2.5 font-mono text-xs text-[#9CA3AF] hover:text-[#F5F7FA] transition-colors cursor-pointer"
+          >
+            <span className="text-[#00F0FF]">—</span>
+            <span className="uppercase tracking-[0.16em]">
+              {isExpanded
+                ? "RECOLHER ANÁLISE TÉCNICA E DE NEGÓCIO"
+                : "VER DETALHES, ARQUITETURA E BANCO DE DADOS"}
             </span>
-            <p className="text-xs text-[#9CA3AF]">
-              Alterne entre visão executiva e inspeção técnica de arquitetura, banco de dados e segurança.
-            </p>
-          </div>
+            {isExpanded ? (
+              <ChevronUp className="w-4 h-4 text-[#00F0FF]" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-[#00F0FF] group-hover:translate-y-0.5 transition-transform" aria-hidden="true" />
+            )}
+          </button>
 
-          <ProjectSwitcher
-            projectId={project.id}
-            projectTitle={project.title}
-            mode={mode}
-            onChange={setMode}
-          />
+          {isExpanded && (
+            <ProjectSwitcher
+              projectId={project.id}
+              projectTitle={project.title}
+              mode={mode}
+              onChange={setMode}
+            />
+          )}
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={mode}
-            initial={
-              shouldReduceMotion
-                ? false
-                : { opacity: 0, y: 12, filter: "blur(4px)" }
-            }
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={
-              shouldReduceMotion
-                ? undefined
-                : { opacity: 0, y: -12, filter: "blur(4px)" }
-            }
-            transition={{ duration: 0.26, ease: "easeOut" }}
-          >
-            {mode === "business" ? (
-              <BusinessView project={project} />
-            ) : (
-              <EngineeringView project={project} />
-            )}
-          </motion.div>
+        <AnimatePresence initial={false}>
+          {isExpanded && (
+            <motion.div
+              key="panel-body"
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, height: 0 }
+              }
+              animate={{ opacity: 1, height: "auto" }}
+              exit={
+                shouldReduceMotion
+                  ? undefined
+                  : { opacity: 0, height: 0 }
+              }
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
+              <div className="pt-6">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={mode}
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : { opacity: 0, y: 10, filter: "blur(4px)" }
+                    }
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={
+                      shouldReduceMotion
+                        ? undefined
+                        : { opacity: 0, y: -10, filter: "blur(4px)" }
+                    }
+                    transition={{ duration: 0.22, ease: "easeOut" }}
+                  >
+                    {mode === "business" ? (
+                      <BusinessView project={project} />
+                    ) : (
+                      <EngineeringView project={project} />
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
         </AnimatePresence>
       </div>
     </motion.article>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { Header } from "@/components/layout/Header";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -16,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-lukas.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://lukasmacedo.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: "#050811",
@@ -77,7 +78,12 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="font-sans antialiased bg-[#050811] text-[#F5F7FA] selection:bg-[#38BDF8]/30 selection:text-[#F5F7FA]">
-        {children}
+        <div className="min-h-screen flex flex-col bg-global-hud">
+          <Header />
+          <main id="conteudo-principal" className="flex-1">
+            {children}
+          </main>
+        </div>
         <Analytics />
       </body>
     </html>

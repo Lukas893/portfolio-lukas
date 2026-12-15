@@ -1,44 +1,26 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Download, Menu, X, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
 const NAV_LINKS = [
-  { id: "sobre", label: "Sobre", href: "#sobre" },
-  { id: "projetos", label: "Projetos", href: "#projetos" },
-  { id: "engenharia", label: "Engenharia", href: "#engenharia" },
-  { id: "tecnologias", label: "Tecnologias", href: "#tecnologias" },
-  { id: "contato", label: "Contato", href: "#contato" },
+  { href: "/", label: "Início" },
+  { href: "/projetos", label: "Projetos" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/contato", label: "Contato" },
+  { href: "/apoiar", label: "Apoiar" },
 ];
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("inicio");
 
   useEffect(() => {
-    const sectionIds = ["sobre", "projetos", "engenharia", "tecnologias", "contato"];
-
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      if (window.scrollY < 260) {
-        setActiveId("inicio");
-        return;
-      }
-
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 180 && rect.bottom >= 180) {
-          setActiveId(id);
-          break;
-        }
-      }
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -55,8 +37,8 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Identidade + Status */}
         <div className="flex items-center gap-4">
-          <a
-            href="#inicio"
+          <Link
+            href="/"
             className="font-mono text-sm sm:text-base font-bold tracking-wider text-[#F5F7FA] flex items-center gap-2.5 group"
             aria-label="Início - Lukas Macedo"
           >
@@ -64,7 +46,7 @@ export function Header() {
               [LM]
             </span>
             <span className="tracking-[0.14em]">{PROFILE.brandName}</span>
-          </a>
+          </Link>
 
           <div
             className="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D1117]/90 border border-white/10"
@@ -86,10 +68,14 @@ export function Header() {
           className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-[#0D1117]/75 border border-white/10"
         >
           {NAV_LINKS.map((item) => {
-            const isActive = activeId === item.id;
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+
             return (
-              <a
-                key={item.id}
+              <Link
+                key={item.href}
                 href={item.href}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${
                   isActive
@@ -98,7 +84,7 @@ export function Header() {
                 }`}
               >
                 {item.label}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -115,13 +101,13 @@ export function Header() {
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
 
-          <a
-            href="#contato"
+          <Link
+            href="/contato"
             className="font-mono text-xs font-semibold tracking-wider px-4 py-2 rounded-lg bg-[#00F0FF] text-[#060608] hover:bg-[#00F0FF]/90 transition-all inline-flex items-center gap-1.5 shadow-[0_0_20px_rgba(0,240,255,0.25)]"
           >
             <span>INICIAR CONVERSA</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
 
         {/* Botão Mobile */}
@@ -151,16 +137,27 @@ export function Header() {
           </div>
 
           <nav className="flex flex-col space-y-1" aria-label="Navegação mobile">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-2.5 px-2 text-sm text-[#F5F7FA]/90 hover:text-[#00F0FF] border-b border-white/5"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`py-2.5 px-2 text-sm border-b border-white/5 ${
+                    isActive
+                      ? "text-[#00F0FF] font-semibold"
+                      : "text-[#F5F7FA]/90 hover:text-[#00F0FF]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -173,13 +170,13 @@ export function Header() {
               <span>CURRÍCULO PDF</span>
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
-            <a
-              href="#contato"
+            <Link
+              href="/contato"
               onClick={() => setMobileOpen(false)}
               className="font-mono text-xs font-semibold text-center py-2.5 px-4 rounded-lg bg-[#00F0FF] text-[#060608]"
             >
               INICIAR CONVERSA
-            </a>
+            </Link>
           </div>
         </div>
       )}
