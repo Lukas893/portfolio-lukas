@@ -85,7 +85,7 @@ export function About({ headingLevel = "h2" }: AboutProps) {
               <p>
                 Sou{" "}
                 <strong className="text-[#F5F7FA] font-semibold">
-                  {PROFILE.shortName}
+                  {PROFILE.fullName}
                 </strong>
                 , moro em Anápolis-GO e estou começando o 4º período de
                 Engenharia de Software na UniEVANGÉLICA (conclusão prevista em
