@@ -12,6 +12,7 @@ import { BusinessView } from "@/components/projects/BusinessView";
 import { EngineeringView } from "@/components/projects/EngineeringView";
 import { FloydMockup } from "@/components/projects/FloydMockup";
 import { JarvisMockup } from "@/components/projects/JarvisMockup";
+import { PixForgeMockup } from "@/components/projects/PixForgeMockup";
 
 interface ProjectShowcaseProps {
   project: ProjectData;
@@ -156,7 +157,9 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
             isReversed ? "lg:order-1" : "lg:order-2"
           }`}
         >
-          {project.id === "floyd-barbershop" ? (
+          {project.id === "pixforge" ? (
+            <PixForgeMockup />
+          ) : project.id === "floyd-barbershop" ? (
             <FloydMockup />
           ) : (
             <JarvisMockup />
