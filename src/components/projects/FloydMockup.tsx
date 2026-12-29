@@ -29,7 +29,7 @@ const SCENARIOS: Scenario[] = [
     badge: "30 MIN",
     statusColor: "text-[#00F0FF] border-[#00F0FF]/35 bg-[#00F0FF]/10",
     headline: "Grade de horários em blocos de 30 min",
-    subtitle: "Validação contígua sem sobreposição na agenda.",
+    subtitle: "Validação contígua no back-end sem sobreposição na agenda.",
     steps: [
       {
         time: "09:00",
@@ -58,7 +58,7 @@ const SCENARIOS: Scenario[] = [
     badge: "+20%",
     statusColor: "text-[#FF4D00] border-[#FF4D00]/35 bg-[#FF4D00]/10",
     headline: "Agendamento em domingo ou feriado",
-    subtitle: "Acréscimo automático de 20% aplicado no backend.",
+    subtitle: "Acréscimo automático de 20% aplicado no servidor.",
     steps: [
       {
         time: "REGRA",
@@ -179,12 +179,13 @@ export function FloydMockup() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       className="rounded-2xl bg-[#0D1117]/80 border border-white/10 p-4 sm:p-5 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-4"
+      aria-label="Simulação interativa das regras do projeto Floyd Barbershop"
     >
-      {/* Cabeçalho HUD */}
+      {/* Cabeçalho */}
       <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#00F0FF]">
-          <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
-          <span>FLUXO REATIVO · FLOYD</span>
+        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-[#00F0FF]">
+          <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
+          <span>FLUXO DO SISTEMA · FLOYD</span>
         </div>
         <span
           className={`font-mono text-[10px] px-2.5 py-0.5 rounded-full border transition-colors duration-300 ${current.statusColor}`}
@@ -202,13 +203,14 @@ export function FloydMockup() {
               key={item.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`relative overflow-hidden font-mono text-[10px] tracking-[0.12em] px-3 py-2 rounded-lg border text-left transition-all cursor-pointer ${
+              aria-pressed={isSelected}
+              className={`relative overflow-hidden font-mono text-[10px] tracking-[0.08em] px-2.5 sm:px-3 py-2 rounded-lg border text-left transition-all cursor-pointer ${
                 isSelected
                   ? "bg-[#00F0FF]/12 border-[#00F0FF]/45 text-[#00F0FF]"
                   : "bg-[#060608]/70 border-white/10 text-[#9CA3AF] hover:border-white/25 hover:text-[#F5F7FA]"
               }`}
             >
-              <span>{item.label}</span>
+              <span className="block truncate">{item.label}</span>
               {isSelected && !shouldReduceMotion && !isPaused && (
                 <motion.span
                   key={`progress-${activeIndex}`}
@@ -239,7 +241,7 @@ export function FloydMockup() {
               <ActiveIcon className="w-4 h-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="font-mono text-xs font-semibold text-[#F5F7FA] truncate">
+              <p className="font-mono text-xs font-semibold text-[#F5F7FA]">
                 {current.headline}
               </p>
               <p className="text-xs text-[#9CA3AF] mt-0.5 leading-relaxed">
@@ -276,9 +278,9 @@ export function FloydMockup() {
           </div>
 
           {/* Rodapé Técnico */}
-          <div className="pt-2 border-t border-white/5 flex items-center justify-between font-mono text-[10px] text-[#9CA3AF]">
-            <span>{current.footerTag}</span>
-            <span className="text-[#10B981]">ONLINE · PRODUÇÃO</span>
+          <div className="pt-2 border-t border-white/5 flex items-center justify-between gap-2 font-mono text-[10px] text-[#9CA3AF]">
+            <span className="truncate">{current.footerTag}</span>
+            <span className="text-[#10B981] shrink-0">PUBLICADO · DEMO</span>
           </div>
         </motion.div>
       </AnimatePresence>

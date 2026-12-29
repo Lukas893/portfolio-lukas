@@ -19,13 +19,11 @@ const ACCENT_COLORS: Record<DiagramNodeData["accent"], string> = {
 const STATUS_SYMBOL: Record<ImplementationStatus, string> = {
   IMPLEMENTADO: "● IMP",
   PLANEJADO: "◐ PLN",
-  NAO_VERIFICADO: "○ N/V",
 };
 
 const STATUS_COLOR: Record<ImplementationStatus, string> = {
   IMPLEMENTADO: "#10B981",
   PLANEJADO: "#FF4D00",
-  NAO_VERIFICADO: "#9CA3AF",
 };
 
 export function DiagramNode({
@@ -49,13 +47,11 @@ export function DiagramNode({
       role="button"
       tabIndex={0}
       aria-pressed={isSelected}
-      aria-label={`${node.label} - ${node.type} - Status: ${node.status}`}
+      aria-label={`${node.label} — ${node.type} — Status: ${node.status}`}
       onClick={() => onSelect(node.id)}
       onKeyDown={handleKeyDown}
       style={{ cursor: "pointer", opacity, transition: "opacity 200ms ease" }}
-      className="focus:outline-none"
     >
-      {/* Contorno externo quando selecionado */}
       {isSelected && (
         <rect
           x={node.x - 4}
@@ -70,7 +66,6 @@ export function DiagramNode({
         />
       )}
 
-      {/* Corpo do Nó */}
       <rect
         x={node.x}
         y={node.y}
@@ -82,7 +77,6 @@ export function DiagramNode({
         strokeWidth={isSelected ? 2 : 1.2}
       />
 
-      {/* Barra lateral de acento */}
       <rect
         x={node.x}
         y={node.y + 10}
@@ -92,7 +86,6 @@ export function DiagramNode({
         fill={accentHex}
       />
 
-      {/* Rótulo superior */}
       <text
         x={node.x + 14}
         y={node.y + 22}
@@ -103,7 +96,6 @@ export function DiagramNode({
         {node.shortType}
       </text>
 
-      {/* Nome principal */}
       <text
         x={node.x + 14}
         y={node.y + 44}
@@ -115,7 +107,6 @@ export function DiagramNode({
         {node.label}
       </text>
 
-      {/* Badge de status dentro do nó */}
       <text
         x={node.x + 14}
         y={node.y + 64}

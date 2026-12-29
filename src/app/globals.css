@@ -28,6 +28,14 @@ body {
   overflow-x: hidden;
 }
 
+/* Foco visível consistente para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
 /* Fundo contínuo com grade fixa + atmosfera azul-clara suave em toda a página */
 .bg-global-hud {
   background-color: #050811;
@@ -66,7 +74,7 @@ body {
   backdrop-filter: blur(12px);
 }
 
-/* Animação de hover estilo jarvis.lucasvictor.ai */
+/* Hover suave dos cards */
 .jarvis-card-hover {
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -95,82 +103,16 @@ body {
   );
 }
 
-@keyframes hud-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes hud-spin-reverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes hud-dash-flow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-
-@keyframes hud-scan-vertical {
-  0% {
-    transform: translateY(-20%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.7;
-  }
-  80% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(360%);
-    opacity: 0;
-  }
-}
-
-.animate-hud-spin {
-  animation: hud-spin 26s linear infinite;
-  transform-origin: center;
-}
-
-.animate-hud-spin-reverse {
-  animation: hud-spin-reverse 18s linear infinite;
-  transform-origin: center;
-}
-
-.animate-hud-flow {
-  stroke-dasharray: 5 7;
-  animation: hud-dash-flow 1.6s linear infinite;
-}
-
-.animate-hud-scan {
-  animation: hud-scan-vertical 4s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-hud-spin,
-  .animate-hud-spin-reverse,
-  .animate-hud-flow,
-  .animate-hud-scan {
-    animation: none !important;
   }
   .jarvis-card-hover:hover {
     transform: none;
   }
 }
 
-/* Feedback visual de toque no celular (substitui o hover do PC) */
+/* Feedback visual de toque no celular */
 @media (hover: none) and (pointer: coarse) {
   .jarvis-card-hover {
     -webkit-tap-highlight-color: transparent;

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Lukas Macedo — Engenharia de Software, Back-end & Automação";
+export const alt = "Lukas Macedo — Desenvolvedor Back-end e Full-Stack";
 export const size = {
   width: 1200,
   height: 630,
@@ -78,7 +78,7 @@ export default function OpenGraphImage() {
               letterSpacing: "2px",
             }}
           >
-            <span>● DISPONÍVEL PARA PROJETOS E VAGAS</span>
+            <span>● ESTÁGIO / JÚNIOR · REMOTO OU ANÁPOLIS</span>
           </div>
         </div>
 
@@ -89,23 +89,25 @@ export default function OpenGraphImage() {
               color: "#38BDF8",
               fontSize: "18px",
               fontWeight: 600,
-              letterSpacing: "4px",
+              letterSpacing: "3px",
             }}
           >
-            ENGENHARIA DE SOFTWARE · BACK-END & FULL-STACK
+            ENGENHARIA DE SOFTWARE · UNIEVANGÉLICA · ANÁPOLIS-GO
           </span>
 
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: "56px",
+              fontSize: "54px",
               fontWeight: 800,
-              lineHeight: 1.08,
+              lineHeight: 1.1,
             }}
           >
-            <span>SISTEMAS QUE GERAM RESULTADOS.</span>
-            <span style={{ color: "#38BDF8" }}>ENGENHARIA FEITA PARA ESCALAR.</span>
+            <span>Desenvolvedor Back-end e Full-Stack</span>
+            <span style={{ color: "#38BDF8" }}>
+              APIs, automações e sistemas web.
+            </span>
           </div>
         </div>
 
@@ -121,8 +123,8 @@ export default function OpenGraphImage() {
             color: "#9CA3AF",
           }}
         >
-          <span>Node.js · Express · MongoDB · SQL · Automação</span>
-          <span style={{ color: "#F5F7FA" }}>Anápolis, GO</span>
+          <span>Node.js · TypeScript · Python · SQL · Express · MongoDB · Next.js</span>
+          <span style={{ color: "#F5F7FA" }}>Anápolis-GO</span>
         </div>
       </div>
     ),

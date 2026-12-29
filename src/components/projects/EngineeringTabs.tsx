@@ -66,7 +66,7 @@ export function EngineeringTabs({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(e) => handleKeyDown(e, index)}
-            className={`font-mono text-xs px-3.5 py-2 rounded-md border transition-colors inline-flex items-center gap-2 ${
+            className={`font-mono text-xs px-3.5 py-2 rounded-md border transition-colors inline-flex items-center gap-2 cursor-pointer ${
               isSelected
                 ? "bg-[#00F0FF]/12 border-[#00F0FF] text-[#00F0FF] font-semibold"
                 : "bg-[#060608] border-white/10 text-[#9CA3AF] hover:text-[#F5F7FA]"

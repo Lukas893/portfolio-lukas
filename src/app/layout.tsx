@@ -27,22 +27,27 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lukas Macedo | Engenharia de Software, Back-end & Automação",
+    default: "Lukas Macedo | Desenvolvedor Back-end e Full-Stack",
     template: "%s | Lukas Macedo",
   },
   description:
-    "Portfólio de Lukas Fonseca Figueiredo Macedo — estudante de Engenharia de Software com foco em Back-end (Node.js, Express, MongoDB), desenvolvimento Full-Stack e automação inteligente.",
+    "Portfólio de Lukas Macedo — estudante de Engenharia de Software na UniEVANGÉLICA (Anápolis-GO). Construo APIs, automações e sistemas web com Node.js, TypeScript, Python e SQL. Buscando estágio ou vaga júnior.",
   keywords: [
     "Lukas Macedo",
-    "Engenharia de Software",
     "Desenvolvedor Back-end",
     "Desenvolvedor Full-Stack",
+    "Estágio Desenvolvimento",
+    "Desenvolvedor Júnior",
+    "Engenharia de Software",
     "Node.js",
-    "Express",
+    "TypeScript",
+    "Python",
+    "SQL",
+    "Express.js",
     "MongoDB",
-    "Automação",
+    "Next.js",
+    "APIs REST",
     "Anápolis",
-    "Portfólio",
   ],
   authors: [{ name: "Lukas Fonseca Figueiredo Macedo" }],
   creator: "Lukas Fonseca Figueiredo Macedo",
@@ -51,15 +56,15 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: SITE_URL,
     siteName: "Lukas Macedo — Portfólio",
-    title: "Lukas Macedo | Engenharia de Software, Back-end & Automação",
+    title: "Lukas Macedo | Desenvolvedor Back-end e Full-Stack",
     description:
-      "Sistemas web, APIs RESTful em Node.js e automações comerciais construídos para escalar.",
+      "APIs, automações e sistemas web com Node.js, TypeScript, Python e SQL. Estudante de Engenharia de Software (UniEVANGÉLICA · Anápolis-GO) buscando estágio ou vaga júnior.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lukas Macedo | Engenharia de Software & Sistemas",
+    title: "Lukas Macedo | Desenvolvedor Back-end e Full-Stack",
     description:
-      "Desenvolvimento web, Back-end em Node.js e automação inteligente.",
+      "APIs, automações e sistemas web com Node.js, TypeScript, Python e SQL. Buscando estágio ou vaga júnior.",
   },
   robots: {
     index: true,
@@ -78,7 +83,13 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="font-sans antialiased bg-[#050811] text-[#F5F7FA] selection:bg-[#38BDF8]/30 selection:text-[#F5F7FA]">
-        <div className="min-h-screen flex flex-col bg-global-hud">
+        <a
+          href="#conteudo-principal"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#00F0FF] focus:text-[#050811] focus:font-mono focus:text-xs focus:font-bold"
+        >
+          Pular para o conteúdo principal
+        </a>
+        <div className="min-h-screen flex flex-col bg-global-hud overflow-x-clip">
           <Header />
           <main id="conteudo-principal" className="flex-1">
             {children}

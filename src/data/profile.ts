@@ -1,15 +1,16 @@
 export const PROFILE = {
   brandName: "LUKAS MACEDO",
+  shortName: "Lukas Macedo",
   fullName: "Lukas Fonseca Figueiredo Macedo",
-  role: "Engenharia de Software · Back-end & Automação",
-  location: "Anápolis - GO",
-  status: "DISPONÍVEL PARA PROJETOS E OPORTUNIDADES",
+  role: "Desenvolvedor back-end/full-stack em início de carreira",
+  education: "Engenharia de Software · UniEVANGÉLICA (4º período · previsão 06/2029)",
+  location: "Anápolis-GO",
+  availability: "Buscando estágio ou vaga júnior back-end/full-stack, remoto ou em Anápolis.",
+  status: "BUSCANDO ESTÁGIO / JÚNIOR",
   email: "lukas12062019@gmail.com",
-  whatsappNumber: "5562993698573",
-  whatsappDisplay: "(62) 99369-8573",
   github: "https://github.com/Lukas893",
   linkedin: "https://www.linkedin.com/in/lukasmacedo",
+  portfolioRepo: "https://github.com/Lukas893/portfolio-lukas",
+  siteUrl: "https://lukasmacedo.vercel.app",
   resumePath: "/curriculo.pdf",
-  getWhatsAppUrl: (message: string) =>
-    `https://wa.me/5562993698573?text=${encodeURIComponent(message)}`,
 } as const;

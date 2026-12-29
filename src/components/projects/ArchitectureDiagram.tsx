@@ -21,10 +21,6 @@ const STATUS_BADGE: Record<
     label: "PLANEJADO",
     className: "bg-[#FF4D00]/15 text-[#FF4D00] border-[#FF4D00]/35",
   },
-  NAO_VERIFICADO: {
-    label: "NÃO VERIFICADO",
-    className: "bg-white/10 text-[#9CA3AF] border-white/20",
-  },
 };
 
 export function ArchitectureDiagram({ data }: ArchitectureDiagramProps) {
@@ -55,7 +51,6 @@ export function ArchitectureDiagram({ data }: ArchitectureDiagramProps) {
           <p className="text-xs text-[#9CA3AF] mt-1">{data.subtitle}</p>
         </div>
 
-        {/* Legenda de Estados */}
         <div
           aria-label="Legenda de estados de implementação"
           className="flex flex-wrap items-center gap-3 font-mono text-[10px]"
@@ -66,13 +61,10 @@ export function ArchitectureDiagram({ data }: ArchitectureDiagramProps) {
           <span className="inline-flex items-center gap-1.5 text-[#FF4D00]">
             <span className="h-2 w-2 rounded-full bg-[#FF4D00]" />◐ PLANEJADO
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#9CA3AF]">
-            <span className="h-2 w-2 rounded-full bg-[#9CA3AF]" />○ NÃO VERIFICADO
-          </span>
         </div>
       </div>
 
-      {/* Área SVG Interativa (Responsiva sem rolagem horizontal) */}
+      {/* Área SVG Interativa */}
       <div className="w-full rounded-lg bg-[#090C12] border border-white/5 p-2 sm:p-4">
         <svg
           viewBox="0 0 760 310"
@@ -80,7 +72,6 @@ export function ArchitectureDiagram({ data }: ArchitectureDiagramProps) {
           aria-label={data.title}
           className="w-full h-auto max-h-[340px] select-none"
         >
-          {/* Conexões SVG entre nós */}
           {data.edges.map((edge) => {
             const fromNode = data.nodes.find((n) => n.id === edge.from);
             const toNode = data.nodes.find((n) => n.id === edge.to);
@@ -132,7 +123,6 @@ export function ArchitectureDiagram({ data }: ArchitectureDiagramProps) {
             );
           })}
 
-          {/* Nós interativos */}
           {data.nodes.map((node) => (
             <DiagramNode
               key={node.id}
@@ -145,15 +135,15 @@ export function ArchitectureDiagram({ data }: ArchitectureDiagramProps) {
         </svg>
       </div>
 
-      {/* Seletor rápido em botões para facilitar toque em smartphones */}
-      <div className="flex flex-wrap gap-2 sm:hidden" aria-label="Selecionar nó no mobile">
+      {/* Seletor rápido no mobile */}
+      <div className="flex flex-wrap gap-2 sm:hidden" aria-label="Selecionar bloco no celular">
         {data.nodes.map((node) => (
           <button
             key={node.id}
             type="button"
             onClick={() => setSelectedId(node.id)}
             aria-pressed={selectedId === node.id}
-            className={`font-mono text-[11px] px-3 py-1.5 rounded border ${
+            className={`font-mono text-[11px] px-3 py-1.5 rounded border cursor-pointer ${
               selectedId === node.id
                 ? "bg-[#00F0FF]/15 border-[#00F0FF] text-[#00F0FF]"
                 : "bg-[#0D1117] border-white/10 text-[#9CA3AF]"
@@ -164,7 +154,7 @@ export function ArchitectureDiagram({ data }: ArchitectureDiagramProps) {
         ))}
       </div>
 
-      {/* Painel de Detalhes do Nó Selecionado */}
+      {/* Detalhes do Nó Selecionado */}
       {selectedNode && (
         <div
           aria-live="polite"
@@ -218,7 +208,7 @@ export function ArchitectureDiagram({ data }: ArchitectureDiagramProps) {
                     key={relId}
                     type="button"
                     onClick={() => setSelectedId(relId)}
-                    className="px-2 py-0.5 rounded bg-[#060608] border border-white/15 text-[#00F0FF] hover:border-[#00F0FF] text-[11px] transition-colors"
+                    className="px-2 py-0.5 rounded bg-[#060608] border border-white/15 text-[#00F0FF] hover:border-[#00F0FF] text-[11px] transition-colors cursor-pointer"
                   >
                     {target.label}
                   </button>

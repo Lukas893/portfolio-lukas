@@ -18,7 +18,6 @@ interface EngineeringViewProps {
 const LAYER_STATUS_STYLE: Record<ImplementationStatus, string> = {
   IMPLEMENTADO: "text-[#10B981]",
   PLANEJADO: "text-[#FF4D00]",
-  NAO_VERIFICADO: "text-[#9CA3AF]",
 };
 
 export function EngineeringView({ project }: EngineeringViewProps) {
@@ -67,11 +66,11 @@ export function EngineeringView({ project }: EngineeringViewProps) {
                         {item.layer}
                       </h4>
                       <span
-                        className={`font-mono text-[10px] ${
+                        className={`font-mono text-[10px] shrink-0 ${
                           LAYER_STATUS_STYLE[item.status]
                         }`}
                       >
-                        {item.status.replace("_", " ")}
+                        {item.status}
                       </span>
                     </div>
                     <p className="text-sm text-[#9CA3AF] leading-relaxed">
@@ -98,7 +97,7 @@ export function EngineeringView({ project }: EngineeringViewProps) {
               </p>
               <div className="space-y-3 pt-4 border-t border-white/10">
                 <h4 className="font-mono text-xs uppercase tracking-wider text-[#00F0FF]">
-                  Decisões Técnicas & Arquiteturais
+                  Decisões Técnicas & Aprendizados
                 </h4>
                 <ul className="space-y-2.5 text-sm text-[#9CA3AF]">
                   {eng.evolution.decisions.map((decision) => (

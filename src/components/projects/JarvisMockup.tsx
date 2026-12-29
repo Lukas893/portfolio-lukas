@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Cpu, Database, Network, ShieldCheck } from "lucide-react";
 
-type ScenarioId = "engine" | "router" | "memory" | "governance";
+type ScenarioId = "interface" | "llm" | "memory" | "approval";
 
 interface Scenario {
   id: ScenarioId;
@@ -24,120 +24,120 @@ interface Scenario {
 
 const SCENARIOS: Scenario[] = [
   {
-    id: "engine",
-    label: "COGNITIVE ENGINE",
-    badge: "281 AGENTES",
+    id: "interface",
+    label: "FLUXO LOCAL",
+    badge: "WEBSOCKETS",
     statusColor: "text-[#00F0FF] border-[#00F0FF]/35 bg-[#00F0FF]/10",
-    headline: "Orquestração Multi-Agente · 10 Esquadrões",
-    subtitle: "Pipeline cognitivo de 10 etapas com escopo estrito de ferramentas.",
+    headline: "Entrada de comandos e resposta em tempo real",
+    subtitle: "Interface local conectada ao núcleo em Node.js e Python.",
     steps: [
       {
-        time: "STEP 01",
-        event: "Comando recebido via Cockpit WebSocket",
-        status: "WS LIVE",
+        time: "ETAPA 01",
+        event: "Pedido enviado pela interface local",
+        status: "WS",
         tone: "cyan",
       },
       {
-        time: "STEP 05",
-        event: "Esquadrão especialista selecionado",
-        status: "ROUTED",
+        time: "ETAPA 02",
+        event: "Contexto relevante carregado",
+        status: "PRONTO",
         tone: "emerald",
       },
       {
-        time: "STEP 10",
-        event: "Validação Pytest & Quality Gate",
-        status: "PASS",
+        time: "ETAPA 03",
+        event: "Agente auxiliar selecionado por tarefa",
+        status: "ROTEADO",
         tone: "emerald",
       },
     ],
     footerTag: "NODE.JS · PYTHON · WEBSOCKETS",
   },
   {
-    id: "router",
-    label: "MODEL ROUTER",
-    badge: "MULTI-LLM",
+    id: "llm",
+    label: "APIS DE LLM",
+    badge: "MODELOS",
     statusColor: "text-[#10B981] border-[#10B981]/35 bg-[#10B981]/10",
-    headline: "Roteamento Resiliente + Circuit Breaker",
-    subtitle: "Fallback automático entre Gemini, OpenRouter e Ollama local.",
+    headline: "Integração com modelos de linguagem",
+    subtitle: "Chamadas estruturadas a APIs de LLM com fallback simples.",
     steps: [
       {
-        time: "LLM 01",
-        event: "Circuit Breaker monitora latência/erros",
-        status: "CLOSED",
-        tone: "emerald",
-      },
-      {
-        time: "RACE",
-        event: "Corrida paralela com avaliação 0–100",
-        status: "SCORE 96",
+        time: "PROMPT",
+        event: "Montagem do contexto e instruções",
+        status: "ENVIO",
         tone: "cyan",
       },
       {
-        time: "LOCAL",
-        event: "Fallback privado via Ollama pronto",
-        status: "STANDBY",
+        time: "API",
+        event: "Consulta ao provedor configurado",
+        status: "ATIVO",
+        tone: "emerald",
+      },
+      {
+        time: "FALLBACK",
+        event: "Troca de modelo em caso de erro",
+        status: "RESERVA",
         tone: "orange",
       },
     ],
-    footerTag: "GEMINI · OPENROUTER · OLLAMA",
+    footerTag: "APIS DE LLM · AGENTES DE IA",
   },
   {
     id: "memory",
-    label: "MEMÓRIA FTS5",
-    badge: "5 CAMADAS",
+    label: "MEMÓRIA SQLITE",
+    badge: "LOCAL",
     statusColor: "text-[#00F0FF] border-[#00F0FF]/35 bg-[#00F0FF]/10",
-    headline: "Persistência SQLite FTS5 & Árvore jarvis://",
-    subtitle: "Busca semântica, episódios e detecção automática de contradições.",
+    headline: "Contexto e histórico salvos em SQLite",
+    subtitle: "Persistência leve no próprio computador para consulta rápida.",
     steps: [
       {
-        time: "FTS5",
-        event: "Indexação em jarvis_memory.db",
-        status: "INDEXED",
+        time: "BUSCA",
+        event: "Consulta de notas e contexto anterior",
+        status: "SQLITE",
         tone: "cyan",
       },
       {
-        time: "GRAFO",
-        event: "Nós semânticos e preferências ativos",
-        status: "SYNCED",
+        time: "ESTADO",
+        event: "Preferências e tarefas registradas",
+        status: "SALVO",
         tone: "emerald",
       },
       {
-        time: "CHECK",
-        event: "Verificação de contradições de fatos",
-        status: "CLEAN",
+        time: "HISTÓRICO",
+        event: "Resumo da sessão armazenado",
+        status: "LOCAL",
         tone: "emerald",
       },
     ],
-    footerTag: "SQLITE FTS5 · JARVIS://",
+    footerTag: "SQLITE · PERSISTÊNCIA LOCAL",
   },
   {
-    id: "governance",
-    label: "GOVERNANÇA & ADB",
-    badge: "SHA-256",
+    id: "approval",
+    label: "APROVAÇÃO HUMANA",
+    badge: "CONTROLE",
     statusColor: "text-[#FF4D00] border-[#FF4D00]/35 bg-[#FF4D00]/10",
-    headline: "PermissionManager + Auditoria Imutável",
-    subtitle: "Fila ACTION (Approve/Edit/Reject) e ponte mobile Android MCP/ADB.",
+    headline: "Revisão antes de executar ações locais",
+    subtitle: "Nenhuma automação sensível roda sem confirmação manual.",
     steps: [
       {
-        time: "NÍVEL 3",
-        event: "Ação sensível enviada para fila ACTION",
-        status: "APPROVE",
+        time: "PROPOSTA",
+        event: "Assistente sugere ação de automação",
+        status: "REVISAR",
         tone: "orange",
       },
       {
-        time: "VAULT",
-        event: "Log gravado em jarvis_audit.db",
-        status: "HASH-OK",
-        tone: "emerald",
-      },
-      {
-        time: "BRIDGE",
-        event: "Ponte Android ADB/MCP autenticada",
-        status: "HMAC",
+        time: "DECISÃO",
+        event: "Usuário aprova ou recusa a execução",
+        status: "MANUAL",
         tone: "cyan",
       },
+      {
+        time: "REGISTRO",
+        event: "Evento gravado no histórico local",
+        status: "LOG",
+        tone: "emerald",
+      },
     ],
-    footerTag: "AUDIT HASH-CHAIN · MCP/ADB",
+    footerTag: "SUPERVISÃO HUMANA · AMBIENTE LOCAL",
   },
 ];
 
@@ -148,10 +148,10 @@ const TONE_CLASSES = {
 };
 
 const ICON_MAP: Record<ScenarioId, typeof Cpu> = {
-  engine: Cpu,
-  router: Network,
+  interface: Cpu,
+  llm: Network,
   memory: Database,
-  governance: ShieldCheck,
+  approval: ShieldCheck,
 };
 
 const AUTO_CYCLE_MS = 3800;
@@ -179,12 +179,13 @@ export function JarvisMockup() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       className="rounded-2xl bg-[#0D1117]/80 border border-white/10 p-4 sm:p-5 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-4"
+      aria-label="Fluxo ilustrativo da arquitetura do projeto pessoal Jarvis"
     >
-      {/* Cabeçalho HUD */}
+      {/* Cabeçalho */}
       <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#00F0FF]">
-          <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
-          <span>ARQUITETURA V2.0 · JARVIS</span>
+        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-[#00F0FF]">
+          <span className="h-2 w-2 rounded-full bg-[#FF4D00]" aria-hidden="true" />
+          <span>FLUXO DE MÓDULOS · JARVIS</span>
         </div>
         <span
           className={`font-mono text-[10px] px-2.5 py-0.5 rounded-full border transition-colors duration-300 ${current.statusColor}`}
@@ -202,13 +203,14 @@ export function JarvisMockup() {
               key={item.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`relative overflow-hidden font-mono text-[10px] tracking-[0.12em] px-3 py-2 rounded-lg border text-left transition-all cursor-pointer ${
+              aria-pressed={isSelected}
+              className={`relative overflow-hidden font-mono text-[10px] tracking-[0.08em] px-2.5 sm:px-3 py-2 rounded-lg border text-left transition-all cursor-pointer ${
                 isSelected
                   ? "bg-[#00F0FF]/12 border-[#00F0FF]/45 text-[#00F0FF]"
                   : "bg-[#060608]/70 border-white/10 text-[#9CA3AF] hover:border-white/25 hover:text-[#F5F7FA]"
               }`}
             >
-              <span>{item.label}</span>
+              <span className="block truncate">{item.label}</span>
               {isSelected && !shouldReduceMotion && !isPaused && (
                 <motion.span
                   key={`progress-${activeIndex}`}
@@ -239,7 +241,7 @@ export function JarvisMockup() {
               <ActiveIcon className="w-4 h-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="font-mono text-xs font-semibold text-[#F5F7FA] truncate">
+              <p className="font-mono text-xs font-semibold text-[#F5F7FA]">
                 {current.headline}
               </p>
               <p className="text-xs text-[#9CA3AF] mt-0.5 leading-relaxed">
@@ -276,9 +278,9 @@ export function JarvisMockup() {
           </div>
 
           {/* Rodapé Técnico */}
-          <div className="pt-2 border-t border-white/5 flex items-center justify-between font-mono text-[10px] text-[#9CA3AF]">
-            <span>{current.footerTag}</span>
-            <span className="text-[#10B981]">OPERAÇÃO LOCAL · V2.0</span>
+          <div className="pt-2 border-t border-white/5 flex items-center justify-between gap-2 font-mono text-[10px] text-[#9CA3AF]">
+            <span className="truncate">{current.footerTag}</span>
+            <span className="text-[#FF4D00] shrink-0">PROJETO PESSOAL</span>
           </div>
         </motion.div>
       </AnimatePresence>
