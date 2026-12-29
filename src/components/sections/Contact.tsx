@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Download, Mail, Copy, Check } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
@@ -10,6 +11,7 @@ interface ContactProps {
 }
 
 export function Contact({ headingLevel = "h2" }: ContactProps) {
+  const shouldReduceMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
   const Heading = headingLevel;
 
@@ -35,7 +37,16 @@ export function Contact({ headingLevel = "h2" }: ContactProps) {
         className="relative py-16 sm:py-24 scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="jarvis-glass rounded-3xl p-6 sm:p-10 lg:p-12">
+          <motion.div
+            initial={
+              shouldReduceMotion
+                ? false
+                : { opacity: 0, y: 20, filter: "blur(4px)" }
+            }
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="jarvis-glass rounded-3xl p-6 sm:p-10 lg:p-12"
+          >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               {/* Chamada direta */}
               <div className="lg:col-span-7 space-y-5">
@@ -63,7 +74,7 @@ export function Contact({ headingLevel = "h2" }: ContactProps) {
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs font-bold tracking-wider px-5 py-3 rounded-lg bg-[#00F0FF] text-[#050811] hover:bg-[#38BDF8] transition-all inline-flex items-center gap-2 shadow-[0_0_24px_rgba(56,189,248,0.24)]"
+                    className="font-mono text-xs font-bold tracking-wider px-5 py-3 rounded-lg bg-[#00F0FF] text-[#050811] hover:bg-[#38BDF8] jarvis-btn-hover inline-flex items-center gap-2 shadow-[0_0_24px_rgba(56,189,248,0.24)]"
                   >
                     <span>CONECTAR NO LINKEDIN</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -71,7 +82,7 @@ export function Contact({ headingLevel = "h2" }: ContactProps) {
 
                   <a
                     href={mailtoUrl}
-                    className="font-mono text-xs font-semibold tracking-wider px-5 py-3 rounded-lg border border-[#38BDF8]/30 bg-[#0B1220]/80 text-[#F5F7FA] hover:border-[#38BDF8]/65 hover:text-[#7DD3FC] transition-colors inline-flex items-center gap-2"
+                    className="font-mono text-xs font-semibold tracking-wider px-5 py-3 rounded-lg border border-[#38BDF8]/30 bg-[#0B1220]/80 text-[#F5F7FA] hover:border-[#38BDF8]/65 hover:text-[#7DD3FC] jarvis-btn-hover inline-flex items-center gap-2"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
                     <span>ENVIAR E-MAIL</span>
@@ -80,7 +91,7 @@ export function Contact({ headingLevel = "h2" }: ContactProps) {
                   <a
                     href={PROFILE.resumePath}
                     download="Curriculo_Lukas_Macedo.pdf"
-                    className="font-mono text-xs font-semibold tracking-wider px-5 py-3 rounded-lg border border-white/15 bg-[#0B1220]/80 text-[#F5F7FA] hover:border-[#38BDF8]/65 hover:text-[#7DD3FC] transition-colors inline-flex items-center gap-2"
+                    className="font-mono text-xs font-semibold tracking-wider px-5 py-3 rounded-lg border border-white/15 bg-[#0B1220]/80 text-[#F5F7FA] hover:border-[#38BDF8]/65 hover:text-[#7DD3FC] jarvis-btn-hover inline-flex items-center gap-2"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>BAIXAR CURRÍCULO</span>
@@ -158,7 +169,7 @@ export function Contact({ headingLevel = "h2" }: ContactProps) {
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -172,10 +183,10 @@ export function Contact({ headingLevel = "h2" }: ContactProps) {
             </span>
           </div>
           <Link
-            href="/#inicio"
+            href="/"
             className="hover:text-[#38BDF8] transition-colors"
           >
-            VOLTAR AO TOPO ↑
+            VOLTAR AO INÍCIO ↑
           </Link>
         </div>
       </footer>

@@ -7,11 +7,11 @@ import { Download, Menu, X, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
 const NAV_LINKS = [
-  { href: "/#inicio", matchPath: "/", label: "Início" },
-  { href: "/#projetos", matchPath: "/projetos", label: "Projetos" },
-  { href: "/#sobre", matchPath: "/sobre", label: "Sobre" },
-  { href: "/#habilidades", matchPath: "/habilidades", label: "Habilidades" },
-  { href: "/#contato", matchPath: "/contato", label: "Contato" },
+  { href: "/", label: "Início" },
+  { href: "/projetos", label: "Projetos" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/contato", label: "Contato" },
+  { href: "/apoiar", label: "Apoiar" },
 ];
 
 export function Header() {
@@ -69,14 +69,15 @@ export function Header() {
         >
           {NAV_LINKS.map((item) => {
             const isActive =
-              item.matchPath === "/"
+              item.href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(item.matchPath);
+                : pathname.startsWith(item.href);
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${
                   isActive
                     ? "bg-[#00F0FF]/12 text-[#00F0FF] border border-[#00F0FF]/30"
@@ -102,7 +103,7 @@ export function Header() {
           </a>
 
           <Link
-            href="/#contato"
+            href="/contato"
             className="font-mono text-xs font-semibold tracking-wider px-4 py-2 rounded-lg bg-[#00F0FF] text-[#060608] hover:bg-[#38BDF8] transition-all inline-flex items-center gap-1.5 shadow-[0_0_20px_rgba(0,240,255,0.22)]"
           >
             <span>CONTATO</span>
@@ -139,14 +140,15 @@ export function Header() {
           <nav className="flex flex-col space-y-1" aria-label="Navegação mobile">
             {NAV_LINKS.map((item) => {
               const isActive =
-                item.matchPath === "/"
+                item.href === "/"
                   ? pathname === "/"
-                  : pathname.startsWith(item.matchPath);
+                  : pathname.startsWith(item.href);
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={`py-2.5 px-2 text-sm border-b border-white/5 ${
                     isActive
@@ -171,7 +173,7 @@ export function Header() {
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
             <Link
-              href="/#contato"
+              href="/contato"
               onClick={() => setMobileOpen(false)}
               className="font-mono text-xs font-semibold text-center py-2.5 px-4 rounded-lg bg-[#00F0FF] text-[#060608]"
             >

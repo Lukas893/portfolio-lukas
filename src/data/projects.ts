@@ -36,7 +36,7 @@ export interface SecurityItem {
 }
 
 export interface ProjectData {
-  id: "floyd-barbershop" | "jarvis-ai";
+  id: "floyd-barbershop" | "jarvis-ai" | "pixforge";
   code: string;
   title: string;
   category: string;
@@ -47,6 +47,7 @@ export interface ProjectData {
   whatIBuilt: string;
   honestNote: string;
   liveUrl?: string;
+  liveLabel?: string;
   repoUrl?: string;
   stackGroups: {
     group: string;
@@ -103,6 +104,7 @@ export const PROJECTS_DATA: ProjectData[] = [
     honestNote:
       "Projeto publicado online no Render para demonstração técnica; a barbearia ainda não utilizava o sistema em rotina comercial na última confirmação.",
     liveUrl: "https://floyd-barbershop.onrender.com",
+    liveLabel: "VER DEMO ONLINE",
     repoUrl: "https://github.com/Lukas893/floyd-barbershop",
     stackGroups: [
       {
@@ -633,20 +635,277 @@ export const PROJECTS_DATA: ProjectData[] = [
       },
     },
   },
+  {
+    id: "pixforge",
+    code: "03",
+    title: "PixForge",
+    category: "PROJETO DE ESTUDO · SIMULAÇÃO PIX E WEBHOOKS",
+    statusLabel: "PROJETO DE ESTUDO · PROTÓTIPO",
+    isPersonal: true,
+    description:
+      "Protótipo e projeto de estudo de um simulador de cobranças Pix e envio assíncrono de webhooks, criado para praticar filas, retentativas e atualização em tempo real — sem transações financeiras reais.",
+    problem:
+      "Queria entender na prática como sistemas de pagamento lidam com idempotência em cobranças, falhas de entrega em webhooks (erro 500, timeout) e retentativas em fila sem travar a API.",
+    whatIBuilt:
+      "Monorepo de estudo com interface web em Next.js e API em TypeScript para simular cobranças Pix fictícias, enfileirar webhooks com assinatura HMAC, simular endpoints com falha/backoff exponencial e exibir as tentativas na tela via Server-Sent Events (SSE).",
+    honestNote:
+      "Protótipo de aprendizado publicado apenas para estudo — sem uso comercial, não processa Pix real e as tecnologias específicas deste protótipo representam estudo prático, não experiência comercial.",
+    liveUrl: "https://pixforge-seven.vercel.app/",
+    liveLabel: "VER PROTÓTIPO",
+    repoUrl: "https://github.com/Lukas893/pixforge",
+    stackGroups: [
+      {
+        group: "Estudado no protótipo (Back-end & Filas)",
+        items: [
+          "Node.js",
+          "TypeScript",
+          "Fastify (estudo)",
+          "PostgreSQL / Drizzle (estudo)",
+          "Redis / BullMQ (estudo)",
+        ],
+      },
+      {
+        group: "Estudado no protótipo (Web & Publicação)",
+        items: ["Next.js", "Server-Sent Events (SSE)", "Vercel", "Render"],
+      },
+    ],
+    businessView: {
+      sections: [
+        {
+          code: "01 · O QUE EU QUIS ESTUDAR",
+          title: "Webhooks assíncronos e cenários de falha",
+          content:
+            "Simular problemas comuns em integrações de pagamento — como respostas HTTP 500, timeouts e entregas repetidas — para aprender como filas e retentativas funcionam na prática.",
+        },
+        {
+          code: "02 · O QUE O PROTÓTIPO FAZ",
+          title: "Simulação do ciclo de cobrança Pix e webhooks",
+          content:
+            "Permite criar cobranças Pix fictícias, disparar eventos para URLs de teste e visualizar cada tentativa de entrega com status HTTP e payload JSON.",
+        },
+        {
+          code: "03 · TEMPO REAL",
+          title: "Acompanhamento de tentativas via SSE",
+          content:
+            "Usa Server-Sent Events (SSE) para atualizar a linha do tempo de entregas na interface enquanto o worker processa as retentativas.",
+        },
+        {
+          code: "04 · ESTADO ATUAL",
+          title: "Ambiente de estudo, sem uso comercial",
+          content:
+            "Projeto feito para aprendizado técnico de arquitetura assíncrona. Não há integração bancária real, clientes ativos nem métricas comerciais.",
+        },
+      ],
+      deliverablesTitle: "O que foi implementado no protótipo",
+      deliverables: [
+        "Monorepo TypeScript separando interface web, API e tipos compartilhados",
+        "Estudo do padrão Transactional Outbox com fila assíncrona e backoff exponencial",
+        "Simulador de falhas (HTTP 500, timeout e endpoint instável) para testar retentativas",
+        "Painel com stream em tempo real via Server-Sent Events (SSE) e inspeção de payload",
+        "Assinatura HMAC nos payloads de webhook simulados",
+      ],
+      disclaimer:
+        "Projeto de estudo e protótipo técnico — não processa transações reais de Pix, não está em operação comercial e não representa experiência de produção com PostgreSQL, Fastify, Redis ou BullMQ.",
+    },
+    engineeringView: {
+      architectureSummary:
+        "Protótipo em monorepo TypeScript usado para estudar comunicação entre interface Next.js (Vercel), API Fastify + workers assíncronos (Render), banco relacional (estudo com PostgreSQL/Drizzle) e filas (estudo com Redis/BullMQ).",
+      architectureLayers: [
+        {
+          layer: "Interface de Testes (Next.js / Vercel)",
+          responsibility:
+            "Tela para criar cobranças simuladas, testar falhas e acompanhar entregas via SSE.",
+          status: "IMPLEMENTADO",
+        },
+        {
+          layer: "API & Stream SSE (Node.js / TypeScript / Fastify — estudo)",
+          responsibility:
+            "Endpoints de simulação de cobranças e conexão SSE para envio dos eventos de entrega.",
+          status: "IMPLEMENTADO",
+        },
+        {
+          layer: "Persistência & Outbox (PostgreSQL / Drizzle — estudo)",
+          responsibility:
+            "Gravação das cobranças simuladas, tabela de outbox e histórico das tentativas.",
+          status: "IMPLEMENTADO",
+        },
+        {
+          layer: "Filas & Retentativas (Redis / BullMQ — estudo)",
+          responsibility:
+            "Processamento assíncrono dos webhooks simulados com backoff exponencial.",
+          status: "IMPLEMENTADO",
+        },
+      ],
+      architectureDiagram: {
+        title: "Fluxo de Estudo — PixForge (Protótipo)",
+        subtitle:
+          "Selecione um bloco para ver o papel de cada parte no protótipo de estudo.",
+        note: "Arquitetura montada para fins de aprendizado em ambiente de protótipo.",
+        nodes: [
+          {
+            id: "pf-web",
+            label: "Interface Next.js",
+            shortType: "PAINEL DE TESTES",
+            x: 20,
+            y: 120,
+            width: 165,
+            height: 76,
+            type: "Front-end do Protótipo",
+            responsibility:
+              "Cria cobranças fictícias, aciona cenários de falha e acompanha os eventos SSE.",
+            relations: ["pf-api"],
+            status: "IMPLEMENTADO",
+            accent: "cyan",
+          },
+          {
+            id: "pf-api",
+            label: "API + SSE",
+            shortType: "NODE / TS (ESTUDO)",
+            x: 265,
+            y: 120,
+            width: 190,
+            height: 76,
+            type: "API de Simulação",
+            responsibility:
+              "Recebe requisições de simulação, grava cobrança/outbox e mantém o stream SSE.",
+            relations: ["pf-web", "pf-pg", "pf-redis"],
+            status: "IMPLEMENTADO",
+            accent: "orange",
+          },
+          {
+            id: "pf-pg",
+            label: "Banco & Outbox",
+            shortType: "ESTUDO RELACIONAL",
+            x: 540,
+            y: 35,
+            width: 195,
+            height: 76,
+            type: "Persistência de Estudo",
+            responsibility:
+              "Armazena cobranças simuladas, eventos pendentes (outbox) e histórico de entregas.",
+            relations: ["pf-api", "pf-redis"],
+            status: "IMPLEMENTADO",
+            accent: "emerald",
+          },
+          {
+            id: "pf-redis",
+            label: "Fila & Workers",
+            shortType: "BULLMQ (ESTUDO)",
+            x: 540,
+            y: 205,
+            width: 195,
+            height: 76,
+            type: "Fila Assíncrona",
+            responsibility:
+              "Executa disparos HTTP simulados com retentativas e envia o status de volta ao stream.",
+            relations: ["pf-api", "pf-pg"],
+            status: "IMPLEMENTADO",
+            accent: "cyan",
+          },
+        ],
+        edges: [
+          { from: "pf-web", to: "pf-api", label: "REST / SSE" },
+          { from: "pf-api", to: "pf-pg", label: "Outbox" },
+          { from: "pf-api", to: "pf-redis", label: "Fila" },
+          { from: "pf-redis", to: "pf-pg", label: "Log Retry" },
+        ],
+      },
+      databaseDiagram: {
+        hasConfirmedDatabase: true,
+        summary:
+          "Modelagem de estudo voltada ao padrão Transactional Outbox, separando cobranças simuladas, eventos pendentes e histórico de tentativas de webhook.",
+        diagram: {
+          title: "Modelagem de Estudo — Outbox & Entregas",
+          subtitle:
+            "Selecione uma entidade para ver seu papel no fluxo simulado.",
+          nodes: [
+            {
+              id: "pf-db-charges",
+              label: "Cobranças",
+              shortType: "SIMULAÇÃO",
+              x: 35,
+              y: 120,
+              width: 190,
+              height: 82,
+              type: "Entidade Principal",
+              responsibility:
+                "Guarda valor fictício, status da cobrança e chave de idempotência para evitar duplicidade.",
+              fields: ["id, status, amount_cents", "idempotency_key"],
+              relations: ["pf-db-outbox"],
+              status: "IMPLEMENTADO",
+              accent: "cyan",
+            },
+            {
+              id: "pf-db-outbox",
+              label: "Outbox",
+              shortType: "EVENTOS",
+              x: 285,
+              y: 120,
+              width: 205,
+              height: 82,
+              type: "Tabela de Eventos",
+              responsibility:
+                "Registra eventos na mesma transação da cobrança para despacho aos workers de fila.",
+              fields: ["event_type, payload_json", "status (pending / published)"],
+              relations: ["pf-db-charges", "pf-db-deliveries"],
+              status: "IMPLEMENTADO",
+              accent: "orange",
+            },
+            {
+              id: "pf-db-deliveries",
+              label: "Entregas",
+              shortType: "HISTÓRICO",
+              x: 550,
+              y: 120,
+              width: 190,
+              height: 82,
+              type: "Log de Tentativas",
+              responsibility:
+                "Registra cada tentativa simulada, código HTTP retornado e status de retentativa.",
+              fields: ["attempt_number, http_status", "response_body"],
+              relations: ["pf-db-outbox"],
+              status: "IMPLEMENTADO",
+              accent: "emerald",
+            },
+          ],
+          edges: [
+            { from: "pf-db-charges", to: "pf-db-outbox", label: "Transação" },
+            { from: "pf-db-outbox", to: "pf-db-deliveries", label: "1 : N" },
+          ],
+        },
+      },
+      security: {
+        implemented: [
+          {
+            title: "Assinatura HMAC nos payloads de webhook (estudo)",
+            detail:
+              "Implementada no protótipo para praticar validação de integridade em receptores de webhook.",
+          },
+          {
+            title: "Controle básico de CORS e limite de requisições",
+            detail:
+              "Configurado na API de estudo para evitar requisições excessivas no ambiente de demonstração.",
+          },
+        ],
+        planned: [
+          {
+            title: "Cobertura maior de testes automatizados",
+            detail:
+              "Escrever testes focados em idempotência e cenários de retentativa.",
+          },
+        ],
+        disclaimer:
+          "Protótipo de estudo técnico — não projetado nem auditado para processar pagamentos reais.",
+      },
+      evolution: {
+        summary:
+          "Construído como exercício prático para estudar como funcionam filas assíncronas, idempotência, Transactional Outbox e SSE.",
+        decisions: [
+          "Separação em monorepo para compartilhar tipos TypeScript entre API e interface.",
+          "Uso de Outbox e fila em estudo para entender como evitar perda de eventos em falhas.",
+          "Uso de SSE por ser simples para acompanhar logs unidirecionais na interface.",
+        ],
+      },
+    },
+  },
 ];
-
-export const PORTFOLIO_PROJECT = {
-  code: "03",
-  title: "Portfólio pessoal",
-  category: "FRONT-END & PUBLICAÇÃO NA VERCEL",
-  statusLabel: "ESTE SITE",
-  description:
-    "Aplicação web responsiva criada para apresentar meus projetos, minha formação em Engenharia de Software e meus canais diretos de contato.",
-  problem:
-    "Reunir código, explicação técnica clara e contexto real de projetos em um lugar fácil de navegar para recrutadores e times de engenharia.",
-  whatIBuilt:
-    "Site em Next.js e TypeScript com identidade visual escura, componentes modulares, diagramas interativos em SVG, acessibilidade básica e publicação contínua na Vercel.",
-  stack: ["Next.js", "TypeScript", "HTML5", "CSS3", "Git", "Vercel"],
-  liveUrl: "https://lukasmacedo.vercel.app",
-  repoUrl: "https://github.com/Lukas893/portfolio-lukas",
-} as const;

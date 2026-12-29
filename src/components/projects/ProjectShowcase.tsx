@@ -12,6 +12,7 @@ import { BusinessView } from "@/components/projects/BusinessView";
 import { EngineeringView } from "@/components/projects/EngineeringView";
 import { FloydMockup } from "@/components/projects/FloydMockup";
 import { JarvisMockup } from "@/components/projects/JarvisMockup";
+import { PixForgeMockup } from "@/components/projects/PixForgeMockup";
 
 interface ProjectShowcaseProps {
   project: ProjectData;
@@ -59,9 +60,9 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F5F7FA]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F5F7FA]">
               {project.title}
-            </h3>
+            </h2>
             <span
               className={`font-mono px-2.5 py-1 rounded-full text-[10px] tracking-wider border ${
                 project.isPersonal
@@ -80,18 +81,22 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
           {/* Problema e O que eu construí visíveis imediatamente */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="rounded-xl bg-[#0B1220]/70 border border-white/10 p-4 space-y-1.5">
-              <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#38BDF8]">
-                Problema que resolve
-              </h4>
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#38BDF8]">
+                {project.id === "pixforge"
+                  ? "Problema que quis estudar"
+                  : "Problema que resolve"}
+              </h3>
               <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
                 {project.problem}
               </p>
             </div>
 
             <div className="rounded-xl bg-[#0B1220]/70 border border-white/10 p-4 space-y-1.5">
-              <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#10B981]">
-                O que eu construí
-              </h4>
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#10B981]">
+                {project.id === "pixforge"
+                  ? "O que foi implementado no protótipo"
+                  : "O que eu construí"}
+              </h3>
               <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
                 {project.whatIBuilt}
               </p>
@@ -136,9 +141,9 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs font-semibold px-4 sm:px-5 py-2.5 rounded-lg bg-[#00F0FF] text-[#060608] hover:bg-[#38BDF8] transition-all inline-flex items-center gap-2 shadow-[0_0_22px_rgba(0,240,255,0.2)]"
+                className="font-mono text-xs font-semibold px-4 sm:px-5 py-2.5 rounded-lg bg-[#00F0FF] text-[#060608] hover:bg-[#38BDF8] jarvis-btn-hover inline-flex items-center gap-2 shadow-[0_0_22px_rgba(0,240,255,0.2)]"
               >
-                <span>VER DEMO ONLINE</span>
+                <span>{project.liveLabel ?? "VER DEMO ONLINE"}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
@@ -147,7 +152,7 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs px-4 sm:px-5 py-2.5 rounded-lg bg-[#0D1117]/80 border border-white/15 text-[#F5F7FA] hover:border-[#00F0FF]/60 hover:text-[#00F0FF] transition-colors inline-flex items-center gap-2"
+                className="font-mono text-xs px-4 sm:px-5 py-2.5 rounded-lg bg-[#0D1117]/80 border border-white/15 text-[#F5F7FA] hover:border-[#00F0FF]/60 hover:text-[#00F0FF] jarvis-btn-hover inline-flex items-center gap-2"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -168,7 +173,7 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
             <button
               type="button"
               onClick={handleOpenArchitecture}
-              className="font-mono text-xs px-4 py-2.5 rounded-lg bg-[#0D1117]/80 border border-[#38BDF8]/25 text-[#7DD3FC] hover:border-[#38BDF8]/65 hover:bg-[#38BDF8]/10 transition-colors inline-flex items-center gap-2 cursor-pointer"
+              className="font-mono text-xs px-4 py-2.5 rounded-lg bg-[#0D1117]/80 border border-[#38BDF8]/25 text-[#7DD3FC] hover:border-[#38BDF8]/65 hover:bg-[#38BDF8]/10 jarvis-btn-hover inline-flex items-center gap-2 cursor-pointer"
             >
               <span>ARQUITETURA E DADOS</span>
               <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -180,8 +185,10 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
         <div className="lg:col-span-5">
           {project.id === "floyd-barbershop" ? (
             <FloydMockup />
-          ) : (
+          ) : project.id === "jarvis-ai" ? (
             <JarvisMockup />
+          ) : (
+            <PixForgeMockup />
           )}
         </div>
       </div>

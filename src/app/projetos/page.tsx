@@ -4,7 +4,7 @@ import { Projects } from "@/components/sections/Projects";
 export const metadata: Metadata = {
   title: "Projetos",
   description:
-    "Projetos desenvolvidos por Lukas Macedo: Floyd Barbershop (Node.js, Express, MongoDB, WhatsApp API), Jarvis (assistente pessoal com agentes de IA) e este portfólio.",
+    "Projetos de Lukas Macedo: Floyd Barbershop (sistema web publicado), Jarvis (assistente pessoal com agentes de IA) e PixForge (protótipo de estudo de cobranças Pix e webhooks).",
 };
 
 export default function ProjetosPage() {
