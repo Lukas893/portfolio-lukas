@@ -24,7 +24,7 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
   const [mode, setMode] = useState<ProjectViewMode>("business");
   const [isExpanded, setIsExpanded] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const isReversed = index % 2 === 1;
+  const isReversed = false;
 
   const handleOpenEngineering = () => {
     setMode("engineering");
@@ -58,7 +58,9 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
         >
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.18em]">
             <span className="w-5 h-px bg-[#00F0FF]" aria-hidden="true" />
-            <span className="text-[#00F0FF]">PROJETO {project.code}</span>
+            <span className="text-[#00F0FF]">
+              PROJETO {String(index + 1).padStart(2, "0")}
+            </span>
             <span className="text-white/20">·</span>
             <span className="text-[#9CA3AF]">{project.category}</span>
           </div>
@@ -179,9 +181,7 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
             aria-expanded={isExpanded}
             className="group flex items-center gap-2.5 font-mono text-xs text-[#9CA3AF] hover:text-[#F5F7FA] transition-colors cursor-pointer"
           >
-            <span className="text-[#00F0FF]">
-              PROJETO {String(index + 1).padStart(2, "0")}
-            </span>
+            <span className="text-[#00F0FF]">—</span>
             <span className="uppercase tracking-[0.16em]">
               {isExpanded
                 ? "RECOLHER ANÁLISE TÉCNICA E DE NEGÓCIO"
@@ -190,7 +190,10 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
             {isExpanded ? (
               <ChevronUp className="w-4 h-4 text-[#00F0FF]" aria-hidden="true" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-[#00F0FF] group-hover:translate-y-0.5 transition-transform" aria-hidden="true" />
+              <ChevronDown
+                className="w-4 h-4 text-[#00F0FF] group-hover:translate-y-0.5 transition-transform"
+                aria-hidden="true"
+              />
             )}
           </button>
 

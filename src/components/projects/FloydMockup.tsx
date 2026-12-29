@@ -4,179 +4,284 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Calendar, Percent, MessageSquare, RotateCcw } from "lucide-react";
 
-const FLOYD_SCENES = [
+type ScenarioId = "slots" | "holiday" | "cancel" | "whatsapp";
+
+interface Scenario {
+  id: ScenarioId;
+  label: string;
+  badge: string;
+  statusColor: string;
+  headline: string;
+  subtitle: string;
+  steps: {
+    time: string;
+    event: string;
+    status: string;
+    tone: "cyan" | "emerald" | "orange";
+  }[];
+  footerTag: string;
+}
+
+const SCENARIOS: Scenario[] = [
   {
     id: "slots",
-    tag: "ALOCAÇÃO CONTÍGUA",
-    prompt: "Grade de horários em blocos de 30 min",
-    response: "Validação sem sobreposição na agenda.",
-    widgetTitle: "AGENDA · BLOCOS 30 MIN",
-    widgetBadge: "DEMO",
-    icon: Calendar,
-    rows: [
-      { left: "09:00", middle: "Bloco Contíguo A", right: "OCUPADO", accent: false },
-      { left: "09:30", middle: "Bloco Contíguo B", right: "LIVRE", accent: true },
-      { left: "10:00", middle: "Bloco Contíguo C", right: "OCUPADO", accent: false },
+    label: "ALOCAÇÃO CONTÍGUA",
+    badge: "30 MIN",
+    statusColor: "text-[#00F0FF] border-[#00F0FF]/35 bg-[#00F0FF]/10",
+    headline: "Grade de horários em blocos de 30 min",
+    subtitle: "Validação contígua sem sobreposição na agenda.",
+    steps: [
+      {
+        time: "09:00",
+        event: "Bloco Contíguo A",
+        status: "OCUPADO",
+        tone: "orange",
+      },
+      {
+        time: "09:30",
+        event: "Bloco Contíguo B",
+        status: "LIVRE",
+        tone: "emerald",
+      },
+      {
+        time: "10:00",
+        event: "Bloco Contíguo C",
+        status: "OCUPADO",
+        tone: "orange",
+      },
     ],
+    footerTag: "MONGODB ATLAS · ÍNDICE COMPOSTO",
   },
   {
     id: "holiday",
-    tag: "REGRA TARIFÁRIA",
-    prompt: "Agendamento em domingo ou feriado",
-    response: "Acréscimo automático de 20% aplicado no backend.",
-    widgetTitle: "MOTOR DE REGRAS · DATA",
-    widgetBadge: "+20%",
-    icon: Percent,
-    rows: [
-      { left: "REGRA", middle: "Domingos e Feriados", right: "ATIVO", accent: true },
-      { left: "AJUSTE", middle: "Taxa automática", right: "+20%", accent: true },
-      { left: "CAMADA", middle: "Controller MVC", right: "SERVER", accent: false },
+    label: "REGRA TARIFÁRIA",
+    badge: "+20%",
+    statusColor: "text-[#FF4D00] border-[#FF4D00]/35 bg-[#FF4D00]/10",
+    headline: "Agendamento em domingo ou feriado",
+    subtitle: "Acréscimo automático de 20% aplicado no backend.",
+    steps: [
+      {
+        time: "REGRA",
+        event: "Domingos e Feriados",
+        status: "ATIVO",
+        tone: "emerald",
+      },
+      {
+        time: "AJUSTE",
+        event: "Taxa automática aplicada",
+        status: "+20%",
+        tone: "orange",
+      },
+      {
+        time: "CAMADA",
+        event: "Validação no Controller MVC",
+        status: "SERVER",
+        tone: "cyan",
+      },
     ],
+    footerTag: "NODE.JS · EXPRESS MVC",
   },
   {
     id: "cancel",
-    tag: "CANCELAMENTO 1-CLIQUE",
-    prompt: "Cliente aciona link de cancelamento",
-    response: "Horário liberado imediatamente na grade.",
-    widgetTitle: "SINCRONIZAÇÃO DE GRADE",
-    widgetBadge: "IMEDIATO",
-    icon: RotateCcw,
-    rows: [
-      { left: "10:30", middle: "Status anterior", right: "RESERVADO", accent: false },
-      { left: "AÇÃO", middle: "Cancelamento 1-clique", right: "OK", accent: true },
-      { left: "10:30", middle: "Disponibilidade", right: "LIBERADO", accent: true },
+    label: "CANCELAMENTO 1-CLIQUE",
+    badge: "IMEDIATO",
+    statusColor: "text-[#10B981] border-[#10B981]/35 bg-[#10B981]/10",
+    headline: "Cliente aciona link de cancelamento",
+    subtitle: "Horário liberado imediatamente na grade.",
+    steps: [
+      {
+        time: "10:30",
+        event: "Status anterior na grade",
+        status: "RESERVADO",
+        tone: "orange",
+      },
+      {
+        time: "AÇÃO",
+        event: "Cancelamento em 1 clique",
+        status: "OK",
+        tone: "cyan",
+      },
+      {
+        time: "10:30",
+        event: "Disponibilidade atualizada",
+        status: "LIBERADO",
+        tone: "emerald",
+      },
     ],
+    footerTag: "PWA · SERVICE WORKERS",
   },
   {
     id: "whatsapp",
-    tag: "AUTOMAÇÃO WHATSAPP",
-    prompt: "Rotina agendada via node-cron + Baileys",
-    response: "Lembrete preventivo e reativação (+25 dias).",
-    widgetTitle: "CRON · WHATSAPP API",
-    widgetBadge: "BAILEYS",
-    icon: MessageSquare,
-    rows: [
-      { left: "JOB 01", middle: "Lembrete preventivo", right: "ATIVO", accent: true },
-      { left: "JOB 02", middle: "Clientes inativos (+25d)", right: "REATIVAR", accent: true },
-      { left: "CANAL", middle: "WhatsApp Web API", right: "CRON", accent: false },
+    label: "AUTOMAÇÃO WHATSAPP",
+    badge: "BAILEYS",
+    statusColor: "text-[#00F0FF] border-[#00F0FF]/35 bg-[#00F0FF]/10",
+    headline: "Rotina agendada via node-cron + Baileys",
+    subtitle: "Lembrete preventivo e reativação de inativos (+25 dias).",
+    steps: [
+      {
+        time: "JOB 01",
+        event: "Lembrete preventivo automático",
+        status: "ATIVO",
+        tone: "emerald",
+      },
+      {
+        time: "JOB 02",
+        event: "Clientes inativos (+25 dias)",
+        status: "REATIVAR",
+        tone: "cyan",
+      },
+      {
+        time: "CANAL",
+        event: "WhatsApp Web API integrada",
+        status: "CRON",
+        tone: "emerald",
+      },
     ],
+    footerTag: "NODE-CRON · RENDER",
   },
 ];
 
+const TONE_CLASSES = {
+  cyan: "text-[#00F0FF] border-[#00F0FF]/30 bg-[#00F0FF]/10",
+  emerald: "text-[#10B981] border-[#10B981]/30 bg-[#10B981]/10",
+  orange: "text-[#FF4D00] border-[#FF4D00]/30 bg-[#FF4D00]/10",
+};
+
+const ICON_MAP: Record<ScenarioId, typeof Calendar> = {
+  slots: Calendar,
+  holiday: Percent,
+  cancel: RotateCcw,
+  whatsapp: MessageSquare,
+};
+
+const AUTO_CYCLE_MS = 3800;
+
 export function FloydMockup() {
   const shouldReduceMotion = useReducedMotion();
-  const [active, setActive] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % FLOYD_SCENES.length);
-    }, 3600);
-    return () => clearInterval(timer);
-  }, [shouldReduceMotion]);
+    if (shouldReduceMotion || isPaused) return;
 
-  const current = FLOYD_SCENES[active];
-  const Icon = current.icon;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SCENARIOS.length);
+    }, AUTO_CYCLE_MS);
+
+    return () => clearInterval(timer);
+  }, [shouldReduceMotion, isPaused]);
+
+  const current = SCENARIOS[activeIndex];
+  const ActiveIcon = ICON_MAP[current.id];
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between px-1">
-        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#00F0FF]">
-          — FLUXO REATIVO · FLOYD
-        </span>
-        <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#FF4D00]/10 text-[#FF4D00] border border-[#FF4D00]/30">
-          INTERFACE DEMONSTRATIVA
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="rounded-2xl bg-[#0D1117]/80 border border-white/10 p-4 sm:p-5 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-4"
+    >
+      {/* Cabeçalho HUD */}
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#00F0FF]">
+          <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
+          <span>FLUXO REATIVO · FLOYD</span>
+        </div>
+        <span
+          className={`font-mono text-[10px] px-2.5 py-0.5 rounded-full border transition-colors duration-300 ${current.statusColor}`}
+        >
+          {current.badge}
         </span>
       </div>
 
-      {/* Gatilhos interativos */}
+      {/* Seletores de Cenário */}
       <div className="grid grid-cols-2 gap-2">
-        {FLOYD_SCENES.map((scene, idx) => {
-          const isSelected = active === idx;
+        {SCENARIOS.map((item, idx) => {
+          const isSelected = idx === activeIndex;
           return (
             <button
-              key={scene.id}
+              key={item.id}
               type="button"
-              onClick={() => setActive(idx)}
-              className={`text-left px-3 py-2.5 rounded-xl font-mono text-[10px] tracking-wider transition-all border ${
+              onClick={() => setActiveIndex(idx)}
+              className={`relative overflow-hidden font-mono text-[10px] tracking-[0.12em] px-3 py-2 rounded-lg border text-left transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-[#00F0FF]/10 border-[#00F0FF]/50 text-[#F5F7FA] shadow-[0_0_20px_rgba(0,240,255,0.12)]"
-                  : "bg-[#0D1117]/40 border-white/5 text-[#9CA3AF] hover:border-white/20"
+                  ? "bg-[#00F0FF]/12 border-[#00F0FF]/45 text-[#00F0FF]"
+                  : "bg-[#060608]/70 border-white/10 text-[#9CA3AF] hover:border-white/25 hover:text-[#F5F7FA]"
               }`}
             >
-              <span className={isSelected ? "text-[#00F0FF] mr-1.5" : "text-white/25 mr-1.5"}>
-                0{idx + 1}
-              </span>
-              {scene.tag}
+              <span>{item.label}</span>
+              {isSelected && !shouldReduceMotion && !isPaused && (
+                <motion.span
+                  key={`progress-${activeIndex}`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: AUTO_CYCLE_MS / 1000, ease: "linear" }}
+                  style={{ transformOrigin: "left" }}
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00F0FF]/70"
+                />
+              )}
             </button>
           );
         })}
       </div>
 
-      {/* Painel Reativo que "ganha forma" com AnimatePresence */}
-      <div className="jarvis-glass rounded-2xl p-5 min-h-[235px] flex flex-col justify-between relative overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.id}
-            initial={
-              shouldReduceMotion
-                ? false
-                : { opacity: 0, y: 12, scale: 0.98, filter: "blur(4px)" }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={
-              shouldReduceMotion
-                ? undefined
-                : { opacity: 0, y: -12, scale: 0.98, filter: "blur(4px)" }
-            }
-            transition={{ duration: 0.32, ease: "easeOut" }}
-            className="space-y-4"
-          >
-            {/* Linha de comando / resposta */}
-            <div className="flex items-start justify-between gap-3 pb-3 border-b border-white/10">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 font-mono text-[10px] text-[#00F0FF]">
-                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{current.widgetTitle}</span>
-                </div>
-                <p className="text-xs text-[#F5F7FA] font-medium">{current.prompt}</p>
-                <p className="text-xs text-[#9CA3AF]">{current.response}</p>
-              </div>
-              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#00F0FF]/10 border border-[#00F0FF]/30 text-[#00F0FF] shrink-0">
-                {current.widgetBadge}
-              </span>
+      {/* Painel Dinâmico do Fluxo */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current.id}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className="rounded-xl bg-[#060608]/85 border border-white/10 p-4 space-y-3.5"
+        >
+          <div className="flex items-start gap-3">
+            <div className="p-2 rounded-lg bg-[#00F0FF]/10 border border-[#00F0FF]/25 text-[#00F0FF] shrink-0">
+              <ActiveIcon className="w-4 h-4" aria-hidden="true" />
             </div>
+            <div className="min-w-0">
+              <p className="font-mono text-xs font-semibold text-[#F5F7FA] truncate">
+                {current.headline}
+              </p>
+              <p className="text-xs text-[#9CA3AF] mt-0.5 leading-relaxed">
+                {current.subtitle}
+              </p>
+            </div>
+          </div>
 
-            {/* Widget Dinâmico */}
-            <div className="space-y-2">
-              {current.rows.map((row) => (
-                <div
-                  key={`${current.id}-${row.left}-${row.middle}`}
-                  className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#060608]/80 border border-white/5"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-mono text-[11px] text-[#00F0FF] shrink-0">
-                      {row.left}
-                    </span>
-                    <span className="text-xs text-[#F5F7FA]/90 truncate">
-                      {row.middle}
-                    </span>
-                  </div>
-                  <span
-                    className={`font-mono text-[10px] px-2 py-0.5 rounded border shrink-0 ${
-                      row.accent
-                        ? "bg-[#10B981]/12 text-[#10B981] border-[#10B981]/35"
-                        : "bg-white/5 text-[#9CA3AF] border-white/10"
-                    }`}
-                  >
-                    {row.right}
+          {/* Timeline de Eventos */}
+          <div className="space-y-2 pt-1">
+            {current.steps.map((step, i) => (
+              <motion.div
+                key={`${current.id}-${step.event}`}
+                initial={shouldReduceMotion ? false : { opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.22, delay: i * 0.08 }}
+                className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0D1117]/90 border border-white/5"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="font-mono text-[10px] text-[#00F0FF] shrink-0">
+                    {step.time}
+                  </span>
+                  <span className="text-xs text-[#F5F7FA]/90 truncate">
+                    {step.event}
                   </span>
                 </div>
-              ))}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
+                <span
+                  className={`font-mono text-[10px] px-2 py-0.5 rounded border shrink-0 ${TONE_CLASSES[step.tone]}`}
+                >
+                  {step.status}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Rodapé Técnico */}
+          <div className="pt-2 border-t border-white/5 flex items-center justify-between font-mono text-[10px] text-[#9CA3AF]">
+            <span>{current.footerTag}</span>
+            <span className="text-[#10B981]">ONLINE · PRODUÇÃO</span>
+          </div>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
