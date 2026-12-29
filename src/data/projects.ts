@@ -676,4 +676,311 @@ export const PROJECTS_DATA: ProjectData[] = [
       },
     },
   },
+  {
+    id: "pixforge",
+    code: "01",
+    title: "PIXFORGE",
+    category: "SIMULADOR PIX, MOTOR DE WEBHOOKS & STREAM EM TEMPO REAL",
+    statusLabel: "EM PRODUÇÃO | LIVE DEMO",
+    isExperimental: false,
+    description:
+      "Plataforma full-stack para simulação de cobranças Pix e testes de resiliência de webhooks em tempo real. Construída em monorepo com filas assíncronas (BullMQ), padrão Transactional Outbox, streaming SSE e segurança criptográfica ponta a ponta.",
+    liveUrl: "https://pixforge-seven.vercel.app/",
+    repoUrl: "https://github.com/Lukas893/pixforge",
+    stackGroups: [
+      {
+        group: "Backend & Dados",
+        items: [
+          "Node.js",
+          "TypeScript",
+          "Fastify",
+          "PostgreSQL (Neon)",
+          "Drizzle ORM",
+          "Redis (Upstash)",
+          "BullMQ",
+        ],
+      },
+      {
+        group: "Frontend & Tempo Real",
+        items: [
+          "Next.js",
+          "Tailwind CSS",
+          "Server-Sent Events (SSE)",
+          "Monorepo (pnpm)",
+        ],
+      },
+      {
+        group: "Infraestrutura & Segurança",
+        items: [
+          "Vercel",
+          "Render (Blueprint)",
+          "HMAC-SHA256",
+          "AES-256-GCM",
+        ],
+      },
+    ],
+    businessView: {
+      sections: [
+        {
+          code: "01 · PROBLEMA",
+          title: "Testar webhooks e falhas de pagamento em desenvolvimento",
+          content:
+            "Integrar gateways de pagamento exige validar cenários difíceis de reproduzir manualmente, como timeouts, erros HTTP 500, entregas duplicadas e retentativas assíncronas de webhooks.",
+        },
+        {
+          code: "02 · SOLUÇÃO",
+          title: "Sandbox completo de cobranças Pix e entregas resilientes",
+          content:
+            "O PixForge simula o ciclo de vida de uma cobrança Pix de ponta a ponta, disparando eventos assinados com HMAC via fila persistente e exibindo cada tentativa de entrega ao vivo na interface.",
+        },
+        {
+          code: "03 · OBSERVABILIDADE",
+          title: "Streaming em tempo real via Server-Sent Events (SSE)",
+          content:
+            "Conexão persistente integrada ao Redis Pub/Sub que atualiza a timeline de entregas instantaneamente com latência, status HTTP, payload JSON e comando cURL pronto para replay.",
+        },
+        {
+          code: "04 · SIMULADOR DE FALHAS",
+          title: "Testes de resiliência em cenários adversos",
+          content:
+            "Permite simular endpoints instáveis (Flaky), erros 500 e timeouts para validar o comportamento de retry com backoff exponencial sem depender de serviços externos.",
+        },
+      ],
+      deliverablesTitle: "Funcionalidades e diferenciais em produção",
+      deliverables: [
+        "Monorepo pnpm com separação limpa entre @pixforge/api, @pixforge/web e @pixforge/shared",
+        "Padrão Transactional Outbox aliado a workers BullMQ + Redis (Upstash) com backoff exponencial",
+        "Streaming em tempo real via SSE + Redis Pub/Sub com histórico completo de tentativas",
+        "Simulador de falhas (HTTP 500, Timeout, Flaky) e inspetor de payloads com assinatura HMAC e cURL",
+        "API Keys com hash SHA-256 e segredos de webhook criptografados em repouso com AES-256-GCM",
+        "Infraestrutura híbrida em produção: Vercel + Render (render.yaml) + Neon + Upstash (sa-east-1)",
+      ],
+      disclaimer:
+        "Simulador técnico voltado para testes de integração e engenharia de webhooks — não processa transações financeiras reais junto ao Banco Central.",
+    },
+    engineeringView: {
+      architectureSummary:
+        "Monorepo TypeScript (pnpm workspaces) composto por frontend Next.js na Vercel e backend persistente Fastify + Workers BullMQ + SSE no Render, utilizando PostgreSQL (Neon) com Transactional Outbox e Redis (Upstash) para filas e Pub/Sub.",
+      architectureLayers: [
+        {
+          layer: "Frontend & Workbench (Next.js / Tailwind CSS / Vercel)",
+          responsibility:
+            "Interface interativa para criar cobranças Pix, simular falhas, inspecionar payloads JSON/HMAC e acompanhar a timeline SSE ao vivo.",
+          status: "IMPLEMENTADO",
+        },
+        {
+          layer: "API REST & Stream SSE (Fastify / TypeScript / Render)",
+          responsibility:
+            "Gestão de cobranças, validação de API Keys, controle de CORS/Rate Limiting e streaming de eventos em tempo real via SSE.",
+          status: "IMPLEMENTADO",
+        },
+        {
+          layer: "Persistência & Outbox (PostgreSQL Neon / Drizzle ORM)",
+          responsibility:
+            "Armazenamento transacional de cobranças, chaves, entregas e tabela Outbox para garantir zero perda de eventos.",
+          status: "IMPLEMENTADO",
+        },
+        {
+          layer: "Workers & Mensageria (BullMQ / Redis Upstash)",
+          responsibility:
+            "Processamento assíncrono de webhooks com retry automático, backoff exponencial e publicação de status via Redis Pub/Sub.",
+          status: "IMPLEMENTADO",
+        },
+      ],
+      architectureDiagram: {
+        title: "Fluxo de Arquitetura — PixForge",
+        subtitle:
+          "Selecione um nó para inspecionar responsabilidades e o fluxo de entrega assíncrona de webhooks.",
+        note: "Arquitetura híbrida em produção: Next.js (Vercel), Fastify + Workers (Render), PostgreSQL (Neon sa-east-1) e Redis (Upstash sa-east-1).",
+        nodes: [
+          {
+            id: "pf-web",
+            label: "Next.js (Vercel)",
+            shortType: "FRONTEND / UI",
+            x: 20,
+            y: 120,
+            width: 165,
+            height: 76,
+            type: "Workbench & Inspector",
+            responsibility:
+              "Interface para criação de cobranças Pix, simulação de falhas (500/Timeout/Flaky), inspeção HMAC/cURL e consumo do stream SSE.",
+            relations: ["pf-api"],
+            status: "IMPLEMENTADO",
+            accent: "cyan",
+          },
+          {
+            id: "pf-api",
+            label: "Fastify API + SSE",
+            shortType: "RENDER (NODE/TS)",
+            x: 265,
+            y: 120,
+            width: 190,
+            height: 76,
+            type: "API REST & Streaming",
+            responsibility:
+              "Orquestra endpoints Pix, autenticação via hash SHA-256, rate limiting e conexões persistentes Server-Sent Events.",
+            relations: ["pf-web", "pf-pg", "pf-redis"],
+            status: "IMPLEMENTADO",
+            accent: "orange",
+          },
+          {
+            id: "pf-pg",
+            label: "PostgreSQL / Outbox",
+            shortType: "NEON / DRIZZLE",
+            x: 540,
+            y: 35,
+            width: 195,
+            height: 76,
+            type: "Banco Relacional & Outbox",
+            responsibility:
+              "Persiste cobranças, segredos AES-256-GCM, eventos na tabela Transactional Outbox e histórico detalhado de entregas.",
+            relations: ["pf-api", "pf-redis"],
+            status: "IMPLEMENTADO",
+            accent: "emerald",
+          },
+          {
+            id: "pf-redis",
+            label: "BullMQ / PubSub",
+            shortType: "UPSTASH REDIS",
+            x: 540,
+            y: 205,
+            width: 195,
+            height: 76,
+            type: "Filas, Retries & Tempo Real",
+            responsibility:
+              "Dispara webhooks assíncronos com retry e backoff exponencial, publicando cada tentativa via Redis Pub/Sub para o stream SSE.",
+            relations: ["pf-api", "pf-pg"],
+            status: "IMPLEMENTADO",
+            accent: "cyan",
+          },
+        ],
+        edges: [
+          { from: "pf-web", to: "pf-api", label: "REST / SSE" },
+          { from: "pf-api", to: "pf-pg", label: "Drizzle / Outbox" },
+          { from: "pf-api", to: "pf-redis", label: "BullMQ / PubSub" },
+          { from: "pf-redis", to: "pf-pg", label: "Delivery + Retry" },
+        ],
+      },
+      databaseDiagram: {
+        hasConfirmedDatabase: true,
+        summary:
+          "Modelagem relacional em PostgreSQL (Neon) gerenciada com Drizzle ORM, estruturada em torno do padrão Transactional Outbox para garantir consistência entre a mudança de estado da cobrança Pix e o enfileiramento do webhook.",
+        diagram: {
+          title: "Modelagem Relacional & Outbox — PostgreSQL (Neon)",
+          subtitle:
+            "Selecione uma entidade para inspecionar seu papel no ciclo de cobrança e entrega de webhooks.",
+          nodes: [
+            {
+              id: "pf-db-charges",
+              label: "Cobranças Pix",
+              shortType: "ESTADO / IDEMPOTÊNCIA",
+              x: 35,
+              y: 120,
+              width: 190,
+              height: 82,
+              type: "Tabela Principal",
+              responsibility:
+                "Armazena valor, status da cobrança, chave de idempotência e metadados do pagamento simulado.",
+              fields: [
+                "id, status, amount_cents",
+                "idempotency_key (única)",
+                "created_at, paid_at",
+              ],
+              relations: ["pf-db-outbox"],
+              status: "IMPLEMENTADO",
+              accent: "cyan",
+            },
+            {
+              id: "pf-db-outbox",
+              label: "Transactional Outbox",
+              shortType: "CONSISTÊNCIA ACID",
+              x: 285,
+              y: 120,
+              width: 205,
+              height: 82,
+              type: "Tabela de Eventos",
+              responsibility:
+                "Registra eventos na mesma transação da cobrança para despacho confiável aos workers BullMQ sem perda de mensagens.",
+              fields: [
+                "event_type, payload_json",
+                "status (pending / published)",
+                "Índices para polling eficiente",
+              ],
+              relations: ["pf-db-charges", "pf-db-deliveries"],
+              status: "IMPLEMENTADO",
+              accent: "orange",
+            },
+            {
+              id: "pf-db-deliveries",
+              label: "Webhook Deliveries",
+              shortType: "HISTÓRICO / RETRIES",
+              x: 550,
+              y: 120,
+              width: 190,
+              height: 82,
+              type: "Auditoria de Entregas",
+              responsibility:
+                "Registra cada tentativa de disparo HTTP, status code retornado, latência em ms, assinatura HMAC e estado de retry.",
+              fields: [
+                "attempt_number, http_status",
+                "latency_ms, response_body",
+                "Segredos em AES-256-GCM",
+              ],
+              relations: ["pf-db-outbox"],
+              status: "IMPLEMENTADO",
+              accent: "emerald",
+            },
+          ],
+          edges: [
+            { from: "pf-db-charges", to: "pf-db-outbox", label: "Transação ACID" },
+            { from: "pf-db-outbox", to: "pf-db-deliveries", label: "1 : N Tentativas" },
+          ],
+        },
+      },
+      security: {
+        implemented: [
+          {
+            title: "API Keys com hash SHA-256",
+            detail:
+              "As chaves de API nunca são armazenadas em texto puro no banco, utilizando hash SHA-256 para validação.",
+          },
+          {
+            title: "Criptografia AES-256-GCM em repouso",
+            detail:
+              "Segredos de assinatura de webhooks são criptografados com AES-256-GCM antes da persistência no PostgreSQL.",
+          },
+          {
+            title: "Assinatura HMAC-SHA256 nos Webhooks",
+            detail:
+              "Cada payload enviado é assinado criptograficamente para validação de autenticidade e integridade no receptor.",
+          },
+          {
+            title: "CORS restrito e Rate Limiting",
+            detail:
+              "Proteção na camada da API Fastify contra abuso de requisições e controle explícito de origens permitidas.",
+          },
+        ],
+        planned: [
+          {
+            title: "Rotação automatizada de segredos de webhook",
+            detail:
+              "Suporte a janela de transição com dois segredos ativos simultaneamente durante a rotação.",
+          },
+        ],
+        unverified: [],
+        disclaimer:
+          "Todos os controles listados como implementados foram projetados e validados no monorepo em produção (Vercel + Render).",
+      },
+      evolution: {
+        summary:
+          "Projetado desde o início com foco em sistemas distribuídos, separando a experiência instantânea do usuário da complexidade assíncrona de filas, retries e observabilidade.",
+        decisions: [
+          "Adoção de monorepo pnpm (@pixforge/api, @pixforge/web e @pixforge/shared) para compartilhar contratos TypeScript sem duplicação.",
+          "Uso do padrão Transactional Outbox para eliminar race conditions entre gravação no PostgreSQL e enfileiramento no Redis.",
+          "Escolha de Server-Sent Events (SSE) + Redis Pub/Sub para streaming unidirecional leve e compatível com infraestrutura HTTP padrão.",
+          "Deploy híbrido (Vercel para Next.js e Render Blueprint para Fastify + Workers persistentes) garantindo workers ativos continuamente.",
+        ],
+      },
+    },
+  },
 ];
