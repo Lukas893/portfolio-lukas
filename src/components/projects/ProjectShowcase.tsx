@@ -179,7 +179,9 @@ export function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
             aria-expanded={isExpanded}
             className="group flex items-center gap-2.5 font-mono text-xs text-[#9CA3AF] hover:text-[#F5F7FA] transition-colors cursor-pointer"
           >
-            <span className="text-[#00F0FF]">—</span>
+            <span className="text-[#00F0FF]">
+              PROJETO {String(index + 1).padStart(2, "0")}
+            </span>
             <span className="uppercase tracking-[0.16em]">
               {isExpanded
                 ? "RECOLHER ANÁLISE TÉCNICA E DE NEGÓCIO"

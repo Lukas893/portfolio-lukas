@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ShieldCheck, Zap, RefreshCw, Radio } from "lucide-react";
 
 type ScenarioId = "charge" | "outbox" | "retry" | "sse";
@@ -154,13 +154,32 @@ const ICON_MAP: Record<ScenarioId, typeof Zap> = {
   sse: Radio,
 };
 
+const AUTO_CYCLE_MS = 3800;
+
 export function PixForgeMockup() {
-  const [activeId, setActiveId] = useState<ScenarioId>("charge");
-  const current = SCENARIOS.find((s) => s.id === activeId) ?? SCENARIOS[0];
+  const shouldReduceMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (shouldReduceMotion || isPaused) return;
+
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SCENARIOS.length);
+    }, AUTO_CYCLE_MS);
+
+    return () => clearInterval(timer);
+  }, [shouldReduceMotion, isPaused]);
+
+  const current = SCENARIOS[activeIndex];
   const ActiveIcon = ICON_MAP[current.id];
 
   return (
-    <div className="rounded-2xl bg-[#0D1117]/80 border border-white/10 p-4 sm:p-5 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-4">
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="rounded-2xl bg-[#0D1117]/80 border border-white/10 p-4 sm:p-5 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-4"
+    >
       {/* Cabeçalho HUD */}
       <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
         <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#00F0FF]">
@@ -168,7 +187,7 @@ export function PixForgeMockup() {
           <span>MOTOR DE WEBHOOKS · PIXFORGE</span>
         </div>
         <span
-          className={`font-mono text-[10px] px-2.5 py-0.5 rounded-full border ${current.statusColor}`}
+          className={`font-mono text-[10px] px-2.5 py-0.5 rounded-full border transition-colors duration-300 ${current.statusColor}`}
         >
           {current.badge}
         </span>
@@ -176,20 +195,30 @@ export function PixForgeMockup() {
 
       {/* Seletores de Cenário */}
       <div className="grid grid-cols-2 gap-2">
-        {SCENARIOS.map((item) => {
-          const isSelected = item.id === activeId;
+        {SCENARIOS.map((item, idx) => {
+          const isSelected = idx === activeIndex;
           return (
             <button
               key={item.id}
               type="button"
-              onClick={() => setActiveId(item.id)}
-              className={`font-mono text-[10px] tracking-[0.12em] px-3 py-2 rounded-lg border text-left transition-all cursor-pointer ${
+              onClick={() => setActiveIndex(idx)}
+              className={`relative overflow-hidden font-mono text-[10px] tracking-[0.12em] px-3 py-2 rounded-lg border text-left transition-all cursor-pointer ${
                 isSelected
                   ? "bg-[#00F0FF]/12 border-[#00F0FF]/45 text-[#00F0FF]"
                   : "bg-[#060608]/70 border-white/10 text-[#9CA3AF] hover:border-white/25 hover:text-[#F5F7FA]"
               }`}
             >
-              {item.label}
+              <span>{item.label}</span>
+              {isSelected && !shouldReduceMotion && !isPaused && (
+                <motion.span
+                  key={`progress-${activeIndex}`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: AUTO_CYCLE_MS / 1000, ease: "linear" }}
+                  style={{ transformOrigin: "left" }}
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00F0FF]/70"
+                />
+              )}
             </button>
           );
         })}
@@ -199,10 +228,10 @@ export function PixForgeMockup() {
       <AnimatePresence mode="wait">
         <motion.div
           key={current.id}
-          initial={{ opacity: 0, y: 6 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2 }}
+          exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
           className="rounded-xl bg-[#060608]/85 border border-white/10 p-4 space-y-3.5"
         >
           <div className="flex items-start gap-3">
@@ -221,9 +250,12 @@ export function PixForgeMockup() {
 
           {/* Timeline de Eventos */}
           <div className="space-y-2 pt-1">
-            {current.steps.map((step) => (
-              <div
+            {current.steps.map((step, i) => (
+              <motion.div
                 key={`${current.id}-${step.event}`}
+                initial={shouldReduceMotion ? false : { opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.22, delay: i * 0.08 }}
                 className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0D1117]/90 border border-white/5"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -239,7 +271,7 @@ export function PixForgeMockup() {
                 >
                   {step.status}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
 
